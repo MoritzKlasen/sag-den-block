@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "sagdenblock",
+  "version": "${version}",
+  "name": "Don't Say the Block",
+  "description": "Say a block's name out loud and every block of that type disappears in every player's chunk. Speech recognition runs locally with Whisper (GPU via Vulkan/Metal or CPU), German and English. Required on client and server.",
+  "authors": [
+    "McScheleba"
+  ],
+  "license": "MIT",
+  "icon": "assets/sagdenblock/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "de.mcscheleba.sagdenblock.SagDenBlock"
+    ],
+    "client": [
+      "de.mcscheleba.sagdenblock.client.SagDenBlockClient"
+    ],
+    "modmenu": [
+      "de.mcscheleba.sagdenblock.client.ModMenuEinbindung"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
+  },
+  "contact": {
+    "homepage": "https://github.com/MoritzKlasen/sag-den-block",
+    "sources": "https://github.com/MoritzKlasen/sag-den-block",
+    "issues": "https://github.com/MoritzKlasen/sag-den-block/issues"
+  },
+  "custom": {}
+}

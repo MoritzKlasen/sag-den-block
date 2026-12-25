@@ -1,0 +1,113 @@
+plugins {
+    id 'fabric-loom' version '1.15.5'
+}
+
+version = project.mod_version
+group = project.maven_group
+base { archivesName = 'sag-den-block' }
+
+repositories {
+    maven { name = 'Terraformers (Mod Menu)'; url = 'https://maven.terraformersmc.com/releases/' }
+    mavenCentral()
+}
+
+loom {
+    splitEnvironmentSourceSets()
+    mods {
+        sagdenblock {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    // Mod Menu nur für den Knopf „Konfigurieren“, keine Pflicht
+    modCompileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
+    // JNA bringt der Minecraft-Client selbst mit (5.17.0), nicht einpacken
+    clientCompileOnly "net.java.dev.jna:jna:${project.jna_version}"
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testImplementation "net.java.dev.jna:jna:${project.jna_version}"
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand 'version': project.version }
+}
+
+// Lizenz und Drittlizenzen (whisper.cpp/ggml für die mitgelieferten Natives) ins JAR
+jar {
+    from('LICENSE') { rename { 'LICENSE_dontsaytheblock' } }
+    from('THIRD_PARTY_NOTICES.md')
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 21
+    it.options.encoding = 'UTF-8'
+}
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+test {
+    useJUnitPlatform()
+    testLogging { showStandardStreams = true }
+    environment "SDB_MODELL", System.getenv("SDB_MODELL") ?: ""
+    environment "SDB_WAVS", System.getenv("SDB_WAVS") ?: ""
+    environment "SDB_VOLL", System.getenv("SDB_VOLL") ?: ""
+}
+
+// Natives aus natives/out/<ziel>/ ins JAR unter natives/<ziel>/ legen (lokal nur Linux, im CI alle Plattformen),
+// dazu natives/index.txt mit allen Dateien. Je Plattform nur, was gebraucht wird: unter Linux die Namen, unter denen
+// sich die Bibliotheken gegenseitig suchen (SONAME, z. B. libwhisper.so.1), keine Doppel; parakeet nie.
+def nativeDateien = { File ordner ->
+    def ziel = ordner.name
+    def namen = (ordner.listFiles() ?: []).findAll { it.isFile() }*.name.findAll { !it.contains('parakeet') }
+    if (ziel.startsWith('linux')) {
+        namen = namen.findAll { it ==~ /libsdbwhisper\.so|libwhisper\.so\.1|libggml\.so\.1|libggml-base\.so\.1|libggml-(cpu-[a-z0-9_]+|vulkan)\.so/ }
+    } else if (ziel.startsWith('windows')) {
+        namen = namen.findAll { it.endsWith('.dll') }
+    } else {
+        // macOS: Bibliotheken als .dylib, die Backends (ggml-cpu, ggml-metal, ggml-blas) als .so
+        namen = namen.findAll { it.endsWith('.dylib') || it ==~ /libggml-[a-z0-9_-]+\.so/ }
+    }
+    namen.sort()
+}
+def nativesSammeln = tasks.register('nativesSammeln') {
+    def quelle = file('natives/out')
+    def ausgabe = layout.buildDirectory.dir('natives-jar')
+    inputs.dir(quelle).optional()
+    outputs.dir(ausgabe)
+    doLast {
+        def aus = ausgabe.get().asFile
+        project.delete(aus)
+        def index = []
+        (quelle.listFiles() ?: []).findAll { it.isDirectory() }.sort { it.name }.each { ordner ->
+            nativeDateien(ordner).each { n ->
+                project.copy { from(new File(ordner, n)); into(new File(aus, "natives/${ordner.name}")) }
+                index << "${ordner.name}/${n}"
+            }
+        }
+        new File(aus, 'natives').mkdirs()
+        new File(aus, 'natives/index.txt').text = index.join('\n') + '\n'
+        logger.lifecycle("Natives im JAR: ${index.size()} Dateien (${(quelle.listFiles() ?: []).findAll { it.isDirectory() }*.name.join(', ')})")
+    }
+}
+processClientResources {
+    dependsOn nativesSammeln
+    from(nativesSammeln)
+}
+
+// Unit-Tests für den Abgleich (ohne Minecraft) sehen den Client-Code
+sourceSets.test {
+    compileClasspath += sourceSets.client.output
+    runtimeClasspath += sourceSets.client.output
+}

@@ -1,0 +1,6 @@
+# Feste Ersatzwörter: häufige Verhörer, die der unscharfe Vergleich nicht sicher genug trifft.
+# Format: Block-ID = Wort oder Wortfolge (so, wie Whisper es schreibt). Gilt für alle Sprachen.
+minecraft:oak_log = o'clock
+minecraft:tuff = taff
+minecraft:dirt = dört
+minecraft:dirt = dörth

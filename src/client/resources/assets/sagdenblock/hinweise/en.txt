@@ -1,0 +1,43 @@
+# Hinweisliste für Whisper (Englisch): seltene Wörter aus Blocknamen, damit sie richtig geschrieben erkannt werden.
+# Eine Zeile je Eintrag, Reihenfolge egal. Whisper nutzt höchstens etwa 200 Token davon.
+andesite
+diorite
+granite
+calcite
+tuff
+deepslate
+cobblestone
+cobbled deepslate
+gravel
+netherrack
+netherite
+glowstone
+shroomlight
+dripstone
+dripleaf
+prismarine
+purpur
+sculk
+sculk shrieker
+shulker box
+spawner
+podzol
+mycelium
+nylium
+froglight
+frogspawn
+terracotta
+obsidian
+bedrock
+amethyst
+basalt
+blackstone
+end stone
+bluet
+oxeye daisy
+torchflower
+eyeblossom
+smithing table
+fletching table
+respawn anchor
+jack o'lantern
