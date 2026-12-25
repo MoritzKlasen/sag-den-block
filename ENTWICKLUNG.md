@@ -26,7 +26,7 @@ natives/build-linux.sh          # Linux-Natives lokal (für Tests), Ergebnis nat
 ./gradlew-docker.sh build       # JAR in build/libs/, nimmt alles aus natives/out/ mit
 ```
 
-Das freigegebene JAR mit allen Plattformen kommt aus GitHub Actions (Artefakt `sag-den-block-mod`).
+Das freigegebene JAR mit allen Plattformen kommt aus GitHub Actions (Artefakt `dont-say-the-block-mod`).
 
 Test der Natives mit echtem Modell (ohne Minecraft): `SDB_MODELL=… ./gradlew test --tests '*NativTest*'`, siehe
 `NativTest.java`; ohne Java: `python3 -I natives/test/probe.py natives/out/linux-x86_64 MODELL gpu de WAV…`.

@@ -4,4 +4,4 @@ pluginManagement {
         gradlePluginPortal()
     }
 }
-rootProject.name = 'sag-den-block'
+rootProject.name = 'dont-say-the-block'

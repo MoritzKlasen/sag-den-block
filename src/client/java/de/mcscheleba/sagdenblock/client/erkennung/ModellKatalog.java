@@ -42,7 +42,7 @@ public final class ModellKatalog {
         Path ziel = ordner.resolve(e.datei());
         Path tmp = ordner.resolve(e.datei() + ".teil");
         HttpClient http = HttpClient.newBuilder().followRedirects(HttpClient.Redirect.NORMAL).connectTimeout(Duration.ofSeconds(20)).build();
-        HttpRequest req = HttpRequest.newBuilder(URI.create(e.url())).header("User-Agent", "sag-den-block-mod").GET().build();
+        HttpRequest req = HttpRequest.newBuilder(URI.create(e.url())).header("User-Agent", "dont-say-the-block-mod").GET().build();
         HttpResponse<InputStream> res = http.send(req, HttpResponse.BodyHandlers.ofInputStream());
         if (res.statusCode() != 200) throw new IOException("HTTP " + res.statusCode());
         MessageDigest sha = MessageDigest.getInstance("SHA-256");

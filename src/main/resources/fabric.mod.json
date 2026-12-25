@@ -31,9 +31,9 @@
     "modmenu": "*"
   },
   "contact": {
-    "homepage": "https://github.com/MoritzKlasen/sag-den-block",
-    "sources": "https://github.com/MoritzKlasen/sag-den-block",
-    "issues": "https://github.com/MoritzKlasen/sag-den-block/issues"
+    "homepage": "https://github.com/MoritzKlasen/dont-say-the-block",
+    "sources": "https://github.com/MoritzKlasen/dont-say-the-block",
+    "issues": "https://github.com/MoritzKlasen/dont-say-the-block/issues"
   },
   "custom": {}
 }

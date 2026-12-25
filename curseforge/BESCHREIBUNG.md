@@ -41,7 +41,7 @@ Keys: **K** settings · **M** mute · **V** push-to-talk (if enabled).
 ## About native code and downloads
 
 This mod contains native libraries (whisper.cpp / ggml, MIT) for Windows, Linux and macOS, built from source in public
-GitHub Actions: https://github.com/MoritzKlasen/sag-den-block. Speech models are **not** included; on request the mod
+GitHub Actions: https://github.com/MoritzKlasen/dont-say-the-block. Speech models are **not** included; on request the mod
 downloads them from Hugging Face (`ggerganov/whisper.cpp`) and verifies their SHA-256 checksum. No other network access.
 
 ## Privacy
@@ -61,7 +61,7 @@ models (MIT).
 - Projekttyp: Mod · Spielversion 1.21.11 · Loader: Fabric · Umgebung: Client **und** Server
 - Kategorien: Miscellaneous (dazu passend z. B. Server Utility)
 - Abhängigkeiten: Fabric API (Required), Mod Menu (Optional)
-- Lizenz: MIT · Quellcode-Link: https://github.com/MoritzKlasen/sag-den-block
-- Datei: `sag-den-block-<Version>.jar` aus dem GitHub-Release, Release-Typ *Beta* für die erste Version
+- Lizenz: MIT · Quellcode-Link: https://github.com/MoritzKlasen/dont-say-the-block
+- Datei: `dont-say-the-block-<Version>.jar` aus dem GitHub-Release, Release-Typ *Beta* für die erste Version
 - Icon: `src/main/resources/assets/sagdenblock/icon.png` (128 × 128; CurseForge will mindestens 400 × 400, das Bild
   lässt sich pixelgenau vergrößern)

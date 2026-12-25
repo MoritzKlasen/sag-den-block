@@ -4,7 +4,7 @@ plugins {
 
 version = project.mod_version
 group = project.maven_group
-base { archivesName = 'sag-den-block' }
+base { archivesName = 'dont-say-the-block' }
 
 repositories {
     maven { name = 'Terraformers (Mod Menu)'; url = 'https://maven.terraformersmc.com/releases/' }

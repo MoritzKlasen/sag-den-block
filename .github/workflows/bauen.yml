@@ -90,8 +90,8 @@ jobs:
         run: ./gradlew --console=plain build
       - uses: actions/upload-artifact@v4
         with:
-          name: sag-den-block-mod
-          path: build/libs/sag-den-block-*[0-9].jar
+          name: dont-say-the-block-mod
+          path: build/libs/dont-say-the-block-*[0-9].jar
           if-no-files-found: error
 
   release:
@@ -105,7 +105,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: sag-den-block-mod
+          name: dont-say-the-block-mod
           path: dist
       - name: Release
         env:
