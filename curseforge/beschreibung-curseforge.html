@@ -1,0 +1,31 @@
+<p>Talk to your friends like you always do. But if a block's name slips out – <em>“look, dirt over there”</em> – every block of that type disappears in <strong>every player's chunk</strong>. Say <em>“stone”</em> while your friend is mining and watch them fall.</p>
+<p>A party mod for playing with friends, in <strong>English and German</strong> (also mixed).</p>
+<h2>Features</h2>
+<ul>
+<li><strong>Local speech recognition</strong> with whisper.cpp. Your voice never leaves your PC; the server only receives <em>“delete block X”</em>.</li>
+<li><strong>GPU or CPU:</strong> Vulkan on Windows and Linux (Nvidia, AMD, Intel, integrated graphics), Metal on macOS (Apple Silicon), or the CPU. <em>Automatic</em> measures both and picks the faster one.</li>
+<li><strong>Fast:</strong> about 0.1 s per phrase on a GPU, about 0.4 s on a desktop CPU.</li>
+<li><strong>Understands normal speech:</strong> plurals, typos and sound-alikes, ore short forms (<em>“coal”</em> = coal ore, <em>“iron”</em>, <em>“gold”</em>, <em>“diamond”</em> …), <em>“… block”</em> suffix ignored. Strictness adjustable.</li>
+<li><strong>For servers:</strong> protected blocks (bedrock, reinforced deepslate, end portal by default), rate limit per player, all players or speaker only, <code>/sagdenblock status | on | off | reload | scope all | speaker</code> for operators.</li>
+<li>In-game model download (checksum verified), model selection and deletion, overlay with what was heard and deleted, mute key and push-to-talk.</li>
+</ul>
+<h2>Requirements</h2>
+<ul>
+<li>Minecraft <strong>1.21.11</strong>, <strong>Fabric Loader</strong> and <strong>Fabric API</strong>. Mod Menu recommended (settings button).</li>
+<li><strong>Required on both client and server.</strong> Works in single-player too.</li>
+<li>Windows x64, Linux x64 or macOS on Apple Silicon, and a microphone.</li>
+</ul>
+<h2>Getting started</h2>
+<ol>
+<li>Join a world, press <strong>K</strong>.</li>
+<li><strong>Download model …</strong> – <code>large-v3-turbo-q5_0</code> (574 MB) if you have a graphics card, <code>small</code> (488 MB) otherwise.</li>
+<li>Compute on <em>Automatic</em>, pick your microphone, language <em>German + English</em> (or English only).</li>
+<li><strong>Done</strong> – the top left says <em>Listening</em>. Now just talk.</li>
+</ol>
+<p>Keys: <strong>K</strong> settings · <strong>M</strong> mute · <strong>V</strong> push-to-talk (if enabled).</p>
+<h2>About native code and downloads</h2>
+<p>This mod contains native libraries (whisper.cpp / ggml, MIT) for Windows, Linux and macOS, built from source in public GitHub Actions: <a href="https://github.com/MoritzKlasen/dont-say-the-block">https://github.com/MoritzKlasen/dont-say-the-block</a>. Speech models are <strong>not</strong> included; on request the mod downloads them from Hugging Face (<code>ggerganov/whisper.cpp</code>) and verifies their SHA-256 checksum. No other network access.</p>
+<h2>Privacy</h2>
+<p>Audio is processed only on your device while Minecraft is running and you are not muted (key M). Nothing is uploaded. Recognized text is written to your local log only if you enable <em>Log everything heard</em>.</p>
+<h2>Credits</h2>
+<p>Inspired by <em>“DO NOT SAY THE NAME OF THIS BLOCK!”</em> by FNN. Speech recognition by whisper.cpp (MIT) with OpenAI Whisper models (MIT).</p>
